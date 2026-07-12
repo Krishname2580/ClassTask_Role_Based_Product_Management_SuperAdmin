@@ -1,0 +1,115 @@
+<%- include("../layouts/header") %>
+    <%- include("../layouts/sidebar") %>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h2>Users</h2>
+
+            <a href="/users/create" class="btn btn-primary">
+                Add User
+            </a>
+
+        </div>
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Name</th>
+
+                    <th>Email</th>
+
+                    <th>Role</th>
+
+                    <th>Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <% if(users.length>0){ %>
+
+                    <% users.forEach(function(user,index){ %>
+
+                        <tr>
+
+                            <td>
+                                <%= index+1 %>
+                            </td>
+
+                            <td>
+                                <%= user.name %>
+                            </td>
+
+                            <td>
+                                <%= user.email %>
+                            </td>
+
+                            <td>
+                                <%= user.role.roleName %>
+                            </td>
+
+                            <td>
+
+                                <% if(user.status){ %>
+
+                                    <span class="badge bg-success">
+                                        Active
+                                    </span>
+
+                                    <% }else{ %>
+
+                                        <span class="badge bg-danger">
+                                            Inactive
+                                        </span>
+
+                                        <% } %>
+
+                            </td>
+
+                            <td>
+
+                                <a href="/users/edit/<%= user._id %>" class="btn btn-warning btn-sm">
+                                    Edit
+                                </a>
+
+                                <a href="/users/status/<%= user._id %>" class="btn btn-info btn-sm">
+                                    Status
+                                </a>
+
+                                <a href="/users/delete/<%= user._id %>" onclick="return confirm('Delete this user?')"
+                                    class="btn btn-danger btn-sm">
+                                    Delete
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        <% }) %>
+
+                            <% }else{ %>
+
+                                <tr>
+
+                                    <td colspan="6" class="text-center">
+                                        No Users Found
+                                    </td>
+
+                                </tr>
+
+                                <% } %>
+
+            </tbody>
+
+        </table>
+
+        <%- include("../layouts/footer") %>

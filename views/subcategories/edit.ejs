@@ -1,0 +1,49 @@
+<%- include("../layouts/header") %>
+    <%- include("../layouts/sidebar") %>
+
+        <h2 class="mb-4">
+
+            Edit Subcategory
+
+        </h2>
+
+        <form action="/subcategories/update/<%= subCategory._id %>" method="POST">
+
+            <div class="mb-3">
+
+                <label>Subcategory Name</label>
+
+                <input type="text" name="name" value="<%= subCategory.name %>" class="form-control" required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Category</label>
+
+                <select name="parent" class="form-control" required>
+
+                    <% categories.forEach(function(category){ %>
+
+                        <option value="<%= category._id %>"
+                            <%=category._id.toString()===subCategory.parent._id.toString() ? "selected" : "" %>>
+
+                            <%= category.name %>
+
+                        </option>
+
+                        <% }) %>
+
+                </select>
+
+            </div>
+
+            <button class="btn btn-primary">
+
+                Update
+
+            </button>
+
+        </form>
+
+        <%- include("../layouts/footer") %>

@@ -1,0 +1,112 @@
+<%- include("../layouts/header") %>
+    <%- include("../layouts/sidebar") %>
+
+        <div class="d-flex justify-content-between mb-4">
+
+            <h2>Categories</h2>
+
+            <a href="/categories/create" class="btn btn-primary">
+                Add Category
+            </a>
+
+        </div>
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>#</th>
+                    <th>Category</th>
+                    <th>Subcategories</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <% if(categories.length> 0){ %>
+
+                    <% categories.forEach(function(category,index){ %>
+
+                        <tr>
+
+                            <td>
+                                <%= index+1 %>
+                            </td>
+
+                            <td>
+
+                                <%= category.name %>
+
+                            </td>
+
+                            <td>
+
+                                <% if(category.subcategories.length> 0){ %>
+
+                                    <% category.subcategories.forEach(function(sub){ %>
+
+                                        <span class="badge bg-success m-1">
+
+                                            <%= sub.name %>
+
+                                        </span>
+
+                                        <% }) %>
+
+                                            <% }else{ %>
+
+                                                <span class="text-danger">
+
+                                                    No Subcategory
+
+                                                </span>
+
+                                                <% } %>
+
+                            </td>
+
+                            <td>
+
+                                <a href="/categories/edit/<%= category._id %>" class="btn btn-warning btn-sm">
+
+                                    Edit
+
+                                </a>
+
+                                <a href="/categories/delete/<%= category._id %>"
+                                    onclick="return confirm('Delete Category?')" class="btn btn-danger btn-sm">
+
+                                    Delete
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        <% }) %>
+
+                            <% }else{ %>
+
+                                <tr>
+
+                                    <td colspan="4" class="text-center">
+
+                                        No Category Found
+
+                                    </td>
+
+                                </tr>
+
+                                <% } %>
+
+            </tbody>
+
+        </table>
+
+        <%- include("../layouts/footer") %>

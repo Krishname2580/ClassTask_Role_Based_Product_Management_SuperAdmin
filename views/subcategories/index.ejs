@@ -1,0 +1,88 @@
+<%- include("../layouts/header") %>
+    <%- include("../layouts/sidebar") %>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h2>Subcategories</h2>
+
+            <a href="/subcategories/create" class="btn btn-primary">
+                Add Subcategory
+            </a>
+
+        </div>
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>#</th>
+                    <th>Subcategory</th>
+                    <th>Category</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <% if(subCategories.length> 0){ %>
+
+                    <% subCategories.forEach(function(sub,index){ %>
+
+                        <tr>
+
+                            <td>
+                                <%= index+1 %>
+                            </td>
+
+                            <td>
+                                <%= sub.name %>
+                            </td>
+
+                            <td>
+                                <%= sub.parent ? sub.parent.name : "-" %>
+                            </td>
+
+                            <td>
+
+                                <a href="/subcategories/edit/<%= sub._id %>" class="btn btn-warning btn-sm">
+
+                                    Edit
+
+                                </a>
+
+                                <a href="/subcategories/delete/<%= sub._id %>"
+                                    onclick="return confirm('Delete this subcategory?')" class="btn btn-danger btn-sm">
+
+                                    Delete
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        <% }) %>
+
+                            <% } else { %>
+
+                                <tr>
+
+                                    <td colspan="4" class="text-center">
+
+                                        No Subcategories Found
+
+                                    </td>
+
+                                </tr>
+
+                                <% } %>
+
+            </tbody>
+
+        </table>
+
+        <%- include("../layouts/footer") %>

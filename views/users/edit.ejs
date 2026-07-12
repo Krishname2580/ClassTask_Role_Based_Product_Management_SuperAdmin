@@ -1,0 +1,57 @@
+<%- include("../layouts/header") %>
+    <%- include("../layouts/sidebar") %>
+
+        <h2 class="mb-4">
+
+            Edit User
+
+        </h2>
+
+        <form action="/users/update/<%= user._id %>" method="POST">
+
+            <div class="mb-3">
+
+                <label>Name</label>
+
+                <input type="text" name="name" class="form-control" value="<%= user.name %>" required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Email</label>
+
+                <input type="email" name="email" class="form-control" value="<%= user.email %>" required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Role</label>
+
+                <select name="role" class="form-control">
+
+                    <% roles.forEach(function(role){ %>
+
+                        <option value="<%= role._id %>" <%=role._id.toString()==user.role._id.toString() ? 'selected'
+                            :'' %>>
+
+                            <%= role.roleName %>
+
+                        </option>
+
+                        <% }) %>
+
+                </select>
+
+            </div>
+
+            <button class="btn btn-primary">
+
+                Update
+
+            </button>
+
+        </form>
+
+        <%- include("../layouts/footer") %>

@@ -1,0 +1,173 @@
+<%- include("../layouts/header") %>
+
+    <%- include("../layouts/sidebar") %>
+
+        <h2 class="mb-4">
+
+            Dashboard
+
+        </h2>
+
+        <div class="row">
+
+            <div class="col-md-3">
+
+                <div class="card bg-primary text-white">
+
+                    <div class="card-body">
+
+                        <h5>Total Users</h5>
+
+                        <h2>
+                            <%= totalUsers %>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card bg-success text-white">
+
+                    <div class="card-body">
+
+                        <h5>Total Categories</h5>
+
+                        <h2>
+                            <%= totalCategories %>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card bg-warning text-dark">
+
+                    <div class="card-body">
+
+                        <h5>Total Subcategories</h5>
+
+                        <h2>
+                            <%= totalSubCategories %>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card bg-danger text-white">
+
+                    <div class="card-body">
+
+                        <h5>Total Products</h5>
+
+                        <h2>
+                            <%= totalProducts %>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <h4>
+
+            Products by Category
+
+        </h4>
+
+        <table class="table table-bordered">
+
+            <thead>
+
+                <tr>
+
+                    <th>Category</th>
+
+                    <th>Total Products</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <% categoryWiseProducts.forEach(function(item){ %>
+
+                    <tr>
+
+                        <td>
+                            <%= item._id %>
+                        </td>
+
+                        <td>
+                            <%= item.totalProducts %>
+                        </td>
+
+                    </tr>
+
+                    <% }) %>
+
+            </tbody>
+
+        </table>
+
+        <h4>
+
+            Products by Subcategory
+
+        </h4>
+
+        <table class="table table-bordered">
+
+            <thead>
+
+                <tr>
+
+                    <th>Subcategory</th>
+
+                    <th>Total Products</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <% subCategoryWiseProducts.forEach(function(item){ %>
+
+                    <tr>
+
+                        <td>
+                            <%= item._id %>
+                        </td>
+
+                        <td>
+                            <%= item.totalProducts %>
+                        </td>
+
+                    </tr>
+
+                    <% }) %>
+
+            </tbody>
+
+        </table>
+
+        <%- include("../layouts/footer") %>
