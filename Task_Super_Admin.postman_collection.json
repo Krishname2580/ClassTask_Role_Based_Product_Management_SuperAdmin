@@ -1,0 +1,418 @@
+{
+  "info": {
+    "_postman_id": "573160b3-e467-491e-b8ff-f6d74907edcc",
+    "name": "Task_Super_Admin",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52068333",
+    "_collection_link": "https://go.postman.co/collection/52068333-573160b3-e467-491e-b8ff-f6d74907edcc?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "create-super-admin",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5002/create-super-admin",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5002",
+          "path": [
+            "create-super-admin"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "createUser",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTMzMDViNjgzMGU5YzA0ODhkNmU1ZiIsIm5hbWUiOiJTdXBlciBBZG1pbiIsImVtYWlsIjoic3VwZXJhZG1pbjEyQGdtYWlsLmNvbSIsInJvbGUiOiJTdXBlciBBZG1pbiIsImlhdCI6MTc4Mzg1MDQ3NywiZXhwIjoxNzgzOTM2ODc3fQ.-1vwP0LrCXgKht95g7KEkI-UBH6Wk5IAgblX9XHTuXw",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Suraj\",\r\n    \"email\": \"suraj@yopmail.com\",\r\n    \"password\": \"123456\",\r\n    \"role\": \"User\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5002/createUser",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5002",
+          "path": [
+            "createUser"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTA5Y2QxNDZmMjllMzQ3MWNiZmExZCIsIm5hbWUiOiJTdXBlciBBZG1pbiIsImVtYWlsIjoic3VwZXJhZG1pbkBnbWFpbC5jb20iLCJyb2xlIjoiU3VwZXIgQWRtaW4iLCJpYXQiOjE3ODM2Njc5OTcsImV4cCI6MTc4Mzc1NDM5N30.2kIZuaykZo5aig9lFRgqcWDjDECYrMQYLm3bTUgYiiY",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n        \"email\": \"superadmin12@gmail.com\",\r\n        \"password\": \"SuperAdmin@123\"\r\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5002/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5002",
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "createAdmin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTMzMDViNjgzMGU5YzA0ODhkNmU1ZiIsIm5hbWUiOiJTdXBlciBBZG1pbiIsImVtYWlsIjoic3VwZXJhZG1pbjEyQGdtYWlsLmNvbSIsImlhdCI6MTc4Mzg0ODE4MiwiZXhwIjoxNzgzOTM0NTgyfQ.BtwlNsZ0x--_kYD2rQV5scu_LVDEGWrSron_be-o1Ec",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Ani\",\r\n    \"email\": \"ani@yopmail.com\",\r\n    \"password\": \"123456\",\r\n    \"role\": \"Admin\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5002/createUser",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5002",
+          "path": [
+            "createUser"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create-role",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTBjMDk3Mjg4OWNiYjg5MGM5OGNmNSIsIm5hbWUiOiJTdXBlciBBZG1pbiIsImVtYWlsIjoic3VwZXJhZG1pbkBnbWFpbC5jb20iLCJyb2xlIjoiU3VwZXIgQWRtaW4iLCJpYXQiOjE3ODM2NzcxMTMsImV4cCI6MTc4Mzc2MzUxM30.--PH4rc4RfxyDlcH0HpnCkBPx_AUCuRKd2rbooJc3wE",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"roleName\": \"User\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5002/create-role",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5002",
+          "path": [
+            "create-role"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getList",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5002/getList",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5002",
+          "path": [
+            "getList"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "createUser",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTBjMDk3Mjg4OWNiYjg5MGM5OGNmNSIsIm5hbWUiOiJTdXBlciBBZG1pbiIsImVtYWlsIjoic3VwZXJhZG1pbkBnbWFpbC5jb20iLCJpYXQiOjE3ODM3OTYyMTYsImV4cCI6MTc4Mzg4MjYxNn0.cTIDady_cKzHAyj1Vy_-RO2aVFwjSbkKYzTfOvJA6Eo",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"Raj@yopmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5002/createUser",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5002",
+          "path": [
+            "createUser"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create-category",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTBjMDk3Mjg4OWNiYjg5MGM5OGNmNSIsIm5hbWUiOiJTdXBlciBBZG1pbiIsImVtYWlsIjoic3VwZXJhZG1pbkBnbWFpbC5jb20iLCJyb2xlIjoiU3VwZXIgQWRtaW4iLCJpYXQiOjE3ODM3MDU2NjYsImV4cCI6MTc4Mzc5MjA2Nn0.Pj9JPgt0tbFJyQRD-WyeZo1I3J7c7TUGpbefudr0DEk",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Electronics\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5002/create-category",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5002",
+          "path": [
+            "create-category"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create-subcategory",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTBjMDk3Mjg4OWNiYjg5MGM5OGNmNSIsIm5hbWUiOiJTdXBlciBBZG1pbiIsImVtYWlsIjoic3VwZXJhZG1pbkBnbWFpbC5jb20iLCJyb2xlIjoiU3VwZXIgQWRtaW4iLCJpYXQiOjE3ODM3MDU2NjYsImV4cCI6MTc4Mzc5MjA2Nn0.Pj9JPgt0tbFJyQRD-WyeZo1I3J7c7TUGpbefudr0DEk",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Mobile\",\r\n    \"parent\": \"6a514e2c2d2fc502de965fd3\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5002/create-subcategory",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5002",
+          "path": [
+            "create-subcategory"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "showCategory",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTBjMDk3Mjg4OWNiYjg5MGM5OGNmNSIsIm5hbWUiOiJTdXBlciBBZG1pbiIsImVtYWlsIjoic3VwZXJhZG1pbkBnbWFpbC5jb20iLCJyb2xlIjoiU3VwZXIgQWRtaW4iLCJpYXQiOjE3ODM3MDU2NjYsImV4cCI6MTc4Mzc5MjA2Nn0.Pj9JPgt0tbFJyQRD-WyeZo1I3J7c7TUGpbefudr0DEk",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5002/showCategory/6a514e2c2d2fc502de965fd3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5002",
+          "path": [
+            "showCategory",
+            "6a514e2c2d2fc502de965fd3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create-product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTBjMDk3Mjg4OWNiYjg5MGM5OGNmNSIsIm5hbWUiOiJTdXBlciBBZG1pbiIsImVtYWlsIjoic3VwZXJhZG1pbkBnbWFpbC5jb20iLCJyb2xlIjoiU3VwZXIgQWRtaW4iLCJpYXQiOjE3ODM3MDU2NjYsImV4cCI6MTc4Mzc5MjA2Nn0.Pj9JPgt0tbFJyQRD-WyeZo1I3J7c7TUGpbefudr0DEk",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"iPhone 16 Pro\",\r\n    \"price\": 125000,\r\n    \"category\": \"6a514e2c2d2fc502de965fd3\",\r\n    \"subcategory\": \"6a514f8d2d2fc502de965fd4\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5002/create-product",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5002",
+          "path": [
+            "create-product"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getList",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTBjMDk3Mjg4OWNiYjg5MGM5OGNmNSIsIm5hbWUiOiJTdXBlciBBZG1pbiIsImVtYWlsIjoic3VwZXJhZG1pbkBnbWFpbC5jb20iLCJyb2xlIjoiU3VwZXIgQWRtaW4iLCJpYXQiOjE3ODM3MDU2NjYsImV4cCI6MTc4Mzc5MjA2Nn0.Pj9JPgt0tbFJyQRD-WyeZo1I3J7c7TUGpbefudr0DEk",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5002/getList",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5002",
+          "path": [
+            "getList"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "dashboard",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNTBjMDk3Mjg4OWNiYjg5MGM5OGNmNSIsIm5hbWUiOiJTdXBlciBBZG1pbiIsImVtYWlsIjoic3VwZXJhZG1pbkBnbWFpbC5jb20iLCJyb2xlIjoiU3VwZXIgQWRtaW4iLCJpYXQiOjE3ODM3MDU2NjYsImV4cCI6MTc4Mzc5MjA2Nn0.Pj9JPgt0tbFJyQRD-WyeZo1I3J7c7TUGpbefudr0DEk",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:5002/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5002",
+          "path": [
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
